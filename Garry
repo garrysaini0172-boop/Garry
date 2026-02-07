@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Forever ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #ff758c, #ff7eb3);
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  z-index: 10;
+  max-width: 90%;
+}
+
+h1 {
+  font-size: 3em;
+  text-shadow: 0 0 15px #ff0033;
+}
+
+#name {
+  font-size: 2.2em;
+  color: #fff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ff0033; }
+}
+
+#typing {
+  font-size: 1.2em;
+  margin-top: 20px;
+  min-height: 120px;
+}
+
+.rose {
+  position: fixed;
+  top: -10%;
+  font-size: 28px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: float 6s infinite;
+}
+
+@keyframes float {
+  0% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+button {
+  margin-top: 25px;
+  background: white;
+  color: #ff0033;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-size: 1em;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🌹 Happy Rose Day 🌹</h1>
+  <div id="name">My Beautiful Wife ❤️</div>
+  <div id="typing"></div>
+  <button onclick="showHearts()">Forever Yours 💖</button>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Falling Roses */
+function createRose() {
+  const rose = document.createElement('div');
+  rose.className = 'rose';
+  rose.innerHTML = '🌹';
+  rose.style.left = Math.random() * 100 + 'vw';
+  rose.style.animationDuration = (3 + Math.random() * 5) + 's';
+  document.body.appendChild(rose);
+  setTimeout(() => rose.remove(), 8000);
+}
+setInterval(createRose, 250);
+
+/* Typing Love Letter */
+const text = `Just like a rose,
+your love adds beauty to my life.
+
+Every smile of yours is my strength.
+Every heartbeat of mine belongs to you.
+
+Today, tomorrow, forever —
+I choose you.
+Happy Rose Day, my love 🌹❤️`;
+
+let i = 0;
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 50);
+  }
+}
+typeText();
+
+/* Floating Hearts */
+function showHearts() {
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
